@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Pelanggaran - SMAN 1 Magetan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+
+        /* Animated Background Bubbles */
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+        .circles li:nth-child(1){ left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2){ left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3){ left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4){ left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5){ left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6){ left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7){ left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8){ left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9){ left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10){ left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0%{ transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100%{ transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Input Animation */
+        .input-group {
+            position: relative;
+        }
+        .input-field:focus ~ label,
+        .input-field:not(:placeholder-shown) ~ label {
+            transform: translateY(-1.5rem) scale(0.85);
+            color: #4f46e5; /* Indigo-600 */
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-700 via-indigo-600 to-purple-700 min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden">
+
+    <!-- Background Animation -->
+    <ul class="circles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-lg">
+        
+        <!-- Header / Logo Area -->
+        <div class="text-center mb-6 animate-fade-in-down">
+            <div class="relative inline-block group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                <img src="https://smasa-magetan.sch.id/wp-content/uploads/2023/06/LOGO-SMA-NEGERI-1-MAGETAN-258x300.png" 
+                     alt="Logo SMAN 1 Magetan" 
+                     class="relative w-24 h-auto mx-auto drop-shadow-lg transform transition hover:scale-105 duration-300">
+            </div>
+            <h1 class="text-white text-3xl font-bold mt-4 tracking-wide text-shadow">E-PELANGGARAN</h1>
+            <p class="text-blue-100 text-sm font-light tracking-widest mt-1">SMAN 1 MAGETAN</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="glass-card rounded-3xl shadow-2xl overflow-hidden transform transition hover:-translate-y-1 duration-300">
+            <div class="h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            
+            <div class="p-8">
+                <div class="mb-6 text-center">
+                    <h2 class="text-gray-800 text-xl font-semibold">Formulir Lapor Diri</h2>
+                    <p class="text-gray-500 text-xs">Isi data dengan jujur dan bertanggung jawab.</p>
+                </div>
+
+                <!-- Form name used for FormData -->
+                <form id="violationForm" class="space-y-6" name="submit-to-google-sheet">
+                    
+                    <!-- Nama Lengkap -->
+                    <div class="input-group">
+                        <label class="block text-sm font-medium text-gray-700 mb-1 ml-1">Nama Lengkap</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-user text-gray-400"></i>
+                            </div>
+                            <!-- Added name="nama" -->
+                            <input type="text" id="nama" name="nama" required 
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all duration-300 placeholder-gray-300 text-gray-700" 
+                                placeholder="Contoh: Budi Santoso">
+                        </div>
+                    </div>
+
+                    <!-- Kelas Dropdown -->
+                    <div class="input-group">
+                        <label class="block text-sm font-medium text-gray-700 mb-1 ml-1">Kelas</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-graduation-cap text-gray-400"></i>
+                            </div>
+                            <!-- Added name="kelas" -->
+                            <select id="kelas" name="kelas" required 
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all duration-300 text-gray-700 appearance-none cursor-pointer">
+                                <option value="" disabled selected>Pilih Kelas</option>
+                                <optgroup label="Kelas X">
+                                    <option value="X-1">X-1</option>
+                                    <option value="X-2">X-2</option>
+                                    <option value="X-3">X-3</option>
+                                    <option value="X-4">X-4</option>
+                                    <option value="X-5">X-5</option>
+                                    <option value="X-6">X-6</option>
+                                    <option value="X-7">X-7</option>
+                                    <option value="X-8">X-8</option>
+                                    <option value="X-9">X-9</option>
+                                    <option value="X-10">X-10</option>
+                                </optgroup>
+                                <optgroup label="Kelas XI">
+                                    <option value="XI-1">XI-1</option>
+                                    <option value="XI-2">XI-2</option>
+                                    <option value="XI-3">XI-3</option>
+                                    <option value="XI-4">XI-4</option>
+                                    <option value="XI-5">XI-5</option>
+                                    <option value="XI-6">XI-6</option>
+                                    <option value="XI-7">XI-7</option>
+                                    <option value="XI-8">XI-8</option>
+                                    <option value="XI-9">XI-9</option>
+                                    <option value="XI-10">XI-10</option>
+                                </optgroup>
+                                <optgroup label="Kelas XII">
+                                    <option value="XII-1">XII-1</option>
+                                    <option value="XII-2">XII-2</option>
+                                    <option value="XII-3">XII-3</option>
+                                    <option value="XII-4">XII-4</option>
+                                    <option value="XII-5">XII-5</option>
+                                    <option value="XII-6">XII-6</option>
+                                    <option value="XII-7">XII-7</option>
+                                    <option value="XII-8">XII-8</option>
+                                    <option value="XII-9">XII-9</option>
+                                    <option value="XII-10">XII-10</option>
+                                </optgroup>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                                <i class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No Whatsapp -->
+                    <div class="input-group">
+                        <label class="block text-sm font-medium text-gray-700 mb-1 ml-1">No. WhatsApp</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-brands fa-whatsapp text-green-500 text-lg"></i>
+                            </div>
+                            <!-- Added name="whatsapp" -->
+                            <input type="tel" id="whatsapp" name="whatsapp" required pattern="[0-9]*"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all duration-300 placeholder-gray-300 text-gray-700" 
+                                placeholder="08123456789">
+                        </div>
+                    </div>
+
+                    <!-- Alasan -->
+                    <div class="input-group">
+                        <label class="block text-sm font-medium text-gray-700 mb-1 ml-1">Alasan Pelanggaran</label>
+                        <div class="relative">
+                            <!-- Added name="alasan" -->
+                            <textarea id="alasan" name="alasan" rows="3" required
+                                class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all duration-300 placeholder-gray-300 text-gray-700 resize-none"
+                                placeholder="Jelaskan alasan pelanggaran secara singkat..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                        class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl shadow-lg transform transition hover:-translate-y-1 hover:shadow-xl focus:ring-4 focus:ring-purple-300 active:scale-95 duration-200 flex justify-center items-center gap-2">
+                        <span>Kirim Laporan</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+            </div>
+            
+            <!-- Footer Form -->
+            <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 text-center">
+                <p class="text-xs text-gray-400">&copy; <span id="year"></span> BK SMAN 1 Magetan. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Success -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full mx-4 text-center transform scale-90 transition-transform duration-300" id="modalContent">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-4xl text-green-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Terima Kasih!</h3>
+            <p class="text-gray-600 mb-6">Laporan pelanggaran Anda telah berhasil dicatat oleh sistem.</p>
+            <div class="bg-gray-50 rounded-lg p-4 mb-6 text-left text-sm border border-gray-100">
+                <p><span class="font-semibold text-gray-700">Nama:</span> <span id="resultName" class="text-gray-500"></span></p>
+                <p><span class="font-semibold text-gray-700">Kelas:</span> <span id="resultClass" class="text-gray-500"></span></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 bg-gray-800 text-white rounded-xl hover:bg-gray-900 transition duration-200">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // -------------------------------------------------------------
+        // PENTING: GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+        // -------------------------------------------------------------
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzBmL8XdzNH69aXslzPZ9CiZdErxIf73nyu7EpADDoDpOzA9RzlG91_8r-nY-Y27O4u/exec'; 
+
+        const form = document.getElementById('violationForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+        const resultName = document.getElementById('resultName');
+        const resultClass = document.getElementById('resultClass');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Validasi URL Script
+            if (scriptURL === 'MASUKKAN_URL_WEB_APP_ANDA_DISINI') {
+                alert("Harap masukkan URL Google Apps Script di dalam kode HTML (baris script).");
+                return;
+            }
+
+            // UI Loading state
+            const btn = form.querySelector('button');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            // Send Data using Fetch API
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    // Jika sukses
+                    console.log('Success!', response);
+                    
+                    // Ambil nilai untuk ditampilkan di modal
+                    const nama = document.getElementById('nama').value;
+                    const kelas = document.getElementById('kelas').value;
+
+                    // Tampilkan Modal
+                    resultName.textContent = nama;
+                    resultClass.textContent = kelas;
+                    
+                    modal.classList.remove('hidden');
+                    // Small timeout for CSS transition
+                    setTimeout(() => {
+                        modal.classList.remove('opacity-0');
+                        modalContent.classList.remove('scale-90');
+                        modalContent.classList.add('scale-100');
+                    }, 10);
+
+                    // Reset Form & Button
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    form.reset();
+                })
+                .catch(error => {
+                    // Jika gagal
+                    console.error('Error!', error.message);
+                    alert("Terjadi kesalahan saat mengirim data. Coba lagi.");
+                    
+                    // Reset Button
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                });
+        });
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
